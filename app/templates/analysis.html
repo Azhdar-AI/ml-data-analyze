@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1, h2 { color: #333; }
+        .container { max-width: 1200px; margin: auto; }
+        .card { border: 1px solid #ddd; border-radius: 5px; padding: 20px; margin-bottom: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        img { max-width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Analysis Results</h1>
+
+        <div class="card">
+            <h2>Dataset Head</h2>
+            {{ results.head | safe }}
+        </div>
+
+        <div class="card">
+            <h2>Data Types</h2>
+            {{ results.dtypes | safe }}
+        </div>
+
+        <div class="card">
+            <h2>Missing Values</h2>
+            {{ results.missing_values | safe }}
+        </div>
+
+        <div class="card">
+            <h2>Numerical Statistics</h2>
+            {{ results.numerical_stats | safe }}
+        </div>
+
+        {% if results.categorical_stats %}
+        <div class="card">
+            <h2>Categorical Column Value Counts</h2>
+            {% for col, table in results.categorical_stats.items() %}
+                <h3>{{ col }}</h3>
+                {{ table | safe }}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <h2>Plots</h2>
+            {% for plot_name, plot_path in results.plots.items() %}
+                <h3>{{ plot_name | replace('_', ' ') | title }}</h3>
+                <img src="{{ url_for('static', filename=plot_path.split('/')[-1]) }}" alt="{{ plot_name }}">
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
